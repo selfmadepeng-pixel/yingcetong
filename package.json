@@ -9,7 +9,7 @@
     "dev": "vite --host 0.0.0.0",
     "prebuild": "node scripts/import-cases.mjs",
     "build": "tsc -b && vite build",
-    "start": "vite preview --host 0.0.0.0 --port 4173",
+    "start": "vite preview --host 0.0.0.0 --port ${PORT:-4173}",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
     "test:watch": "vitest"

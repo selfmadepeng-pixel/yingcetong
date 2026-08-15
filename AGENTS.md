@@ -1,0 +1,75 @@
+# 影策通 (yingcetong)
+
+## 项目概述
+
+医学影像 AI 实习实训平台。包含学生端（S01-S09 实训闯关）和教师端（T01-T09 教学管理），内置 63 个医学影像实训案例。纯前端演示应用，通过本地状态模拟后端服务。
+
+## 技术栈
+
+- **框架**: Vite 8 + React 19 + TypeScript 7
+- **路由**: react-router-dom 7
+- **图表**: recharts 3
+- **图标**: lucide-react
+- **样式**: 原生 CSS（index.css）
+- **测试**: vitest + @testing-library/react
+- **包管理器**: pnpm
+- **运行时**: Node.js 20+
+
+## 目录结构
+
+```
+/workspace/projects/
+├── content/cases.md          # 63 个实训案例源数据
+├── scripts/
+│   ├── import-cases.mjs      # 从 cases.md 生成 JSON 数据
+│   ├── build.sh              # 预览构建（安装依赖 + 导入案例）
+│   ├── run.sh                # 预览启动（vite dev server）
+│   ├── deploy_build.sh       # 部署构建（安装 + 导入 + vite build）
+│   └── deploy_run.sh         # 部署运行（serve dist）
+├── src/
+│   ├── main.tsx              # 应用入口
+│   ├── App.tsx               # 路由与角色守卫
+│   ├── index.css             # 全局样式
+│   ├── types.ts              # 类型定义
+│   ├── components/           # 通用组件
+│   ├── data/                 # 数据文件（含 cases.generated.json）
+│   ├── lib/                  # 工具函数
+│   ├── pages/                # 页面组件（学生端/教师端）
+│   ├── scenario/             # 场景引擎
+│   └── test/                 # 测试配置
+├── .coze                     # 平台配置
+├── .preview                  # 预览端口配置
+└── vite.config.ts            # Vite 配置
+```
+
+## 关键入口 / 核心模块
+
+- **入口**: `src/main.tsx` → `src/App.tsx`
+- **案例数据**: `content/cases.md` → `scripts/import-cases.mjs` → `src/data/cases.generated.json`
+- **场景引擎**: `src/scenario/` 负责 63 个案例的场景生成与交互
+- **角色路由**: 学生端 `/student/*`，教师端 `/teacher/*`，路由守卫在 `App.tsx`
+
+## 运行与预览
+
+- **预览**: `bash scripts/run.sh`（vite dev server，端口从 `.preview` 读取，默认 5000）
+- **构建**: `pnpm build`（tsc + vite build，产物在 `dist/`）
+- **测试**: `pnpm test`（vitest）
+- **类型检查**: `pnpm typecheck`
+- **演示账号**: 学生 `student/123`，教师 `teacher/123`
+
+## 部署
+
+- **构建**: `bash scripts/deploy_build.sh`（安装依赖 + 导入案例 + vite build）
+- **运行**: `bash scripts/deploy_run.sh`（npx serve dist -l 5000）
+- **部署类型**: service / web（纯前端，构建产物由静态服务器承载）
+
+## 用户偏好与长期约束
+
+- 包管理器仅使用 pnpm
+- 端口从 `.preview` 读取，不硬编码
+
+## 常见问题和预防
+
+- `pnpm dev` / `pnpm build` 前会自动执行 `import:cases`（predev/prebuild 钩子），确保案例数据最新
+- 案例总数必须为 63，import 脚本会校验
+- vite.config.ts 中不硬编码端口，由启动命令的 `--port` 参数控制
