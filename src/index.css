@@ -88,7 +88,7 @@ legend { margin-bottom: 12px; font-size: 14px; font-weight: 650; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Login */
-.login-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 40%); min-height: 100vh; background: var(--bg-canvas) url('/assets/login-bg.png') center / cover no-repeat; }
+.login-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 40%); min-height: 100vh; background: var(--bg-canvas) url('/assets/login-bg.jfif') center / cover no-repeat; }
 .login-brand { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 48px 64px; min-width: 0; }
 .brand-lockup, .shell-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; color: var(--text-primary); font-size: 20px; font-weight: 750; }
 .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #fff; background: var(--primary); border-radius: 6px; font-size: 18px; }
