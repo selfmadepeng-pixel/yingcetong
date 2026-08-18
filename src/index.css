@@ -106,7 +106,7 @@ legend { margin-bottom: 12px; font-size: 14px; font-weight: 650; }
 /* Shell */
 .app-shell { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100vh; background: #f8fafb url('/assets/workspace-bg.jfif') center top / cover no-repeat fixed; }
 .app-shell.teacher { --sidebar: 240px; }
-.app-shell.student.training-selection { background: var(--bg-canvas) url('/assets/student-home-bg.png') center / cover no-repeat fixed; }
+.app-shell.student.training-selection { background: var(--bg-canvas) url('/assets/shixun-chuangguan.jfif') center / cover no-repeat fixed; }
 .sidebar { position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; height: 100vh; padding: 14px 8px; background: rgba(255,255,255,.5); border-right: 1px solid rgba(255,255,255,.72); box-shadow: 10px 0 32px rgba(23,36,43,.07); backdrop-filter: blur(22px) saturate(1.1); -webkit-backdrop-filter: blur(22px) saturate(1.1); }
 .shell-brand { height: 48px; margin-bottom: 18px; padding: 6px 10px; }
 .sidebar nav { display: grid; gap: 6px; }
