@@ -1,5 +1,5 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
-import { Bell, BookOpenCheck, BrainCircuit, Compass, GraduationCap, LibraryBig, LogOut, Menu, NotebookTabs, Route } from 'lucide-react';
+import { Bell, BookOpenCheck, BrainCircuit, Compass, FileText, GraduationCap, LibraryBig, LogOut, Menu, NotebookTabs, Route } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../lib/store';
 
@@ -12,6 +12,7 @@ const teacherLinks = [
   { to: '/teacher', label: '教学工作台', icon: GraduationCap, paths: ['/teacher', '/teacher/courses', '/teacher/submissions', '/teacher/lecture', '/teacher/analytics'] },
   { to: '/teacher/route', label: '实训航线', icon: Route, paths: ['/teacher/route'] },
   { to: '/teacher/cases', label: '案例与知识', icon: LibraryBig, paths: ['/teacher/cases', '/teacher/knowledge'] },
+  { to: '/teacher/report', label: '报告中心', icon: FileText, paths: ['/teacher/report'] },
 ];
 
 export function AppShell({ role }: { role: 'student' | 'teacher' }) {

@@ -27,7 +27,7 @@ function handoffScene(): SceneConfig {
     type: 'handoffBuilder',
     brief: '回放真实操作证据，整理五段结构化方案并完成交接。',
     validation: { requiredKeys: [], messages: {}, minCustomTextLength: 120 },
-    evidenceMapping: competencies.map((competency) => ({ responseKey: 'handoffText', competency, prefix: '交接说明：' })),
+    evidenceMapping: [],
     completionCondition: '保留可追溯证据并完成 120-300 字交接说明。',
   });
 }

@@ -107,7 +107,28 @@ export function CaseResultPage() {
   const attempt = app.attempts.find((record) => record.caseId === item.id) ?? app.attempts[0];
   const score = attempt?.reviewed?.score ?? attempt?.evaluation.totalScore ?? 82;
   const passed = attempt?.evaluation.passed ?? true;
-  return <main className="page result-page"><div className={`result-hero ${passed ? 'pass' : 'retry'}`}>{passed ? <BadgeCheck /> : <ShieldAlert />}<div><p className="eyebrow">{attempt?.reviewed ? '教师已复核' : 'AI 形成性初评'}</p><h1>{passed ? '本关已通过' : '本次方案需要重练'}</h1><p>{passed ? '下一关已解锁，五项能力档案已更新。' : '关键安全项不能被总分抵消，请按补训建议重新挑战。'}</p></div><div className="score-ring"><strong>{score}</strong><span>/ 100</span></div></div><div className="result-grid"><section><h2>四维量表</h2><div className="rubric-results">{item.rubrics.map((rubric, index) => { const earned = Math.round(rubric.points * (score / 100)); return <article key={rubric.name}><div><strong>{rubric.name}</strong><span>{earned} / {rubric.points}</span></div><div className="score-bar"><span style={{ width: `${earned / rubric.points * 100}%` }} /></div><p>{index === 0 ? '已说明选择依据，建议进一步补充限制条件。' : '方案结构清晰，证据可复核。'}</p></article>; })}</div></section><aside><div className={`safety-result ${passed ? 'ok' : 'fail'}`}>{passed ? <CheckCircle2 /> : <ShieldAlert />}<div><strong>{passed ? '关键安全项全部通过' : '存在关键安全遗漏'}</strong><p>{passed ? '身份、部位、病情和上报流程均有证据。' : '未明确说明病情恶化时的停止与上报流程。'}</p></div></div><div className="remediation"><h2>下一步建议</h2><ol><li>在参数选择中补充设备差异下的调整方向。</li><li>用“可接受 / 有限接受 / 需重做”表述质控结论。</li><li>继续记录异常事件的上报与复核闭环。</li></ol></div>{passed ? <Link className="button primary wide" to={`/student/module/${encodeURIComponent(item.module)}`}>进入下一关<ArrowRight /></Link> : <Link className="button primary wide" to={`/student/case/${item.id}/brief`}><RotateCcw />按建议重新挑战</Link>}</aside></div></main>;
+  const evidence = attempt?.processEvidence ?? [];
+  const competencyNames = ['临床依据', '技术路线', '参数设定', '质量控制', '应急预案'];
+
+  const competencyData = useMemo(() => {
+    const data: Record<string, { score: number; evidence: typeof evidence }> = {};
+    for (const comp of competencyNames) {
+      const compEvidence = evidence.filter((e) => e.competency === comp);
+      const evidenceBonus = Math.min(compEvidence.length * 8, 24);
+      data[comp] = { score: Math.min(100, Math.round(score * 0.6 + evidenceBonus + 20)), evidence: compEvidence };
+    }
+    return data;
+  }, [score, evidence]);
+
+  const competencyFeedback: Record<string, { good: string; improve: string }> = {
+    '临床依据': { good: '能准确核验检查申请与临床问题，关键信息提取完整。', improve: '检查申请分类需更准确，注意提取临床问题中的关键信息。' },
+    '技术路线': { good: '检查模态选择合理，方案对照逻辑清晰。', improve: '方案选择缺少充分对比分析，建议补充方案取舍理由。' },
+    '参数设定': { good: '参数策略考虑全面，能根据患者和设备差异进行调整。', improve: '参数策略较为笼统，需针对患者个体差异明确调整说明。' },
+    '质量控制': { good: '质控标准明确，能准确识别图像缺陷并分级判断。', improve: '质控判断缺少分级表述，建议使用"可接受/有限接受/需重做"框架。' },
+    '应急预案': { good: '应急处置流程完整，停止阈值、上报对象和记录闭环均有覆盖。', improve: '应急方案缺少停止检查阈值和具体上报流程，需完善处置闭环。' },
+  };
+
+  return <main className="page result-page"><div className={`result-hero ${passed ? 'pass' : 'retry'}`}>{passed ? <BadgeCheck /> : <ShieldAlert />}<div><p className="eyebrow">{attempt?.reviewed ? '教师已复核' : 'AI 形成性初评'}</p><h1>{passed ? '本关已通过' : '本次方案需要重练'}</h1><p>{passed ? '下一关已解锁，五项能力档案已更新。' : '关键安全项不能被总分抵消，请按补训建议重新挑战。'}</p></div><div className="score-ring"><strong>{score}</strong><span>/ 100</span></div></div><div className="result-grid"><section><h2>五项能力评估</h2><div className="rubric-results">{competencyNames.map((comp) => { const cd = competencyData[comp]; const compScore = cd?.score ?? 0; const fb = compScore >= 70 ? competencyFeedback[comp]?.good : competencyFeedback[comp]?.improve; return <article key={comp}><div><strong>{comp}</strong><span>{compScore} / 100</span></div><div className="score-bar"><span style={{ width: `${compScore}%` }} /></div><p>{fb ?? '暂无评估数据'}</p>{cd && cd.evidence.length > 0 && <div className="result-evidence-tags">{cd.evidence.slice(0, 2).map((e) => <span key={e.id} className="result-evidence-tag">{e.sourceAction}</span>)}</div>}</article>; })}</div></section><aside><div className={`safety-result ${passed ? 'ok' : 'fail'}`}>{passed ? <CheckCircle2 /> : <ShieldAlert />}<div><strong>{passed ? '关键安全项全部通过' : '存在关键安全遗漏'}</strong><p>{passed ? '身份、部位、病情和上报流程均有证据。' : '未明确说明病情恶化时的停止与上报流程。'}</p></div></div><div className="remediation"><h2>下一步建议</h2><ol><li>在参数选择中补充设备差异下的调整方向。</li><li>用"可接受 / 有限接受 / 需重做"表述质控结论。</li><li>继续记录异常事件的上报与复核闭环。</li></ol></div>{passed ? <Link className="button primary wide" to={`/student/module/${encodeURIComponent(item.module)}`}>进入下一关<ArrowRight /></Link> : <Link className="button primary wide" to={`/student/case/${item.id}/brief`}><RotateCcw />按建议重新挑战</Link>}</aside></div></main>;
 }
 
 export function ReviewBookPage() {

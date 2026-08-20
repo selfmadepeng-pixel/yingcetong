@@ -5,6 +5,7 @@ import { LoginPage } from './pages/Login';
 import { useApp } from './lib/store';
 import { CaseBriefPage, CasePreviewPage, CaseResultPage, CaseWorkPage, ModulePage, ReviewBookPage, StudentHomePage } from './pages/StudentPages';
 import { AnalyticsPage, CaseEditorPage, CaseLibraryPage, CoursesPage, KnowledgePage, LecturePage, ReviewSubmissionPage, RouteBuilderPage, SubmissionsPage, TeacherDashboardPage } from './pages/TeacherPages';
+import { ClassReportPage, ReportHubPage } from './pages/ReportPages';
 
 function RoleGuard({ role, children }: { role: 'student' | 'teacher'; children: React.ReactNode }) {
   const app = useApp();
@@ -47,6 +48,8 @@ export function AppRoutes() {
       <Route path="/teacher/submissions/:submissionId" element={<ReviewSubmissionPage />} />
       <Route path="/teacher/lecture" element={<LecturePage />} />
       <Route path="/teacher/analytics" element={<AnalyticsPage />} />
+      <Route path="/teacher/report" element={<ReportHubPage />} />
+      <Route path="/teacher/report/:caseId" element={<ClassReportPage />} />
       <Route path="/teacher/knowledge" element={<KnowledgePage />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />

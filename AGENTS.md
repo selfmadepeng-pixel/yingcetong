@@ -48,6 +48,8 @@
 - **案例数据**: `content/cases.md` → `scripts/import-cases.mjs` → `src/data/cases.generated.json`
 - **场景引擎**: `src/scenario/` 负责 63 个案例的场景生成与交互
 - **角色路由**: 学生端 `/student/*`，教师端 `/teacher/*`，路由守卫在 `App.tsx`
+- **报告系统**: `src/lib/report.ts` 报告数据生成 → `src/pages/ReportPages.tsx` 报告页面（班级画像 + 个人报告）
+- **教师端报告路由**: `/teacher/report`（报告中心）、`/teacher/report/:caseId`（班级/个人报告）
 
 ## 运行与预览
 
@@ -73,3 +75,5 @@
 - `pnpm dev` / `pnpm build` 前会自动执行 `import:cases`（predev/prebuild 钩子），确保案例数据最新
 - 案例总数必须为 63，import 脚本会校验
 - vite.config.ts 中不硬编码端口，由启动命令的 `--port` 参数控制
+- handoffScene 的 evidenceMapping 已设为空数组，避免交接说明重复映射到所有能力维度
+- 学生端结果页使用 competencyData 从 processEvidence 计算各维度得分，不再均匀分配

@@ -811,3 +811,179 @@ legend { margin-bottom: 12px; font-size: 14px; font-weight: 650; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* ===== 报告中心 ===== */
+.report-hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.report-hub-card { display: block; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+.report-hub-card:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(8,127,137,.12); }
+.report-hub-card-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.report-case-id { font-size: 12px; font-weight: 600; color: var(--primary); background: rgba(8,127,137,.08); padding: 2px 8px; border-radius: 4px; }
+.report-case-module { font-size: 12px; color: var(--text-muted); }
+.report-hub-card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+.report-hub-card p { margin: 0 0 12px; font-size: 13px; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.report-hub-card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--primary); }
+.report-hub-card-footer svg { width: 14px; height: 14px; }
+.report-hub-card-footer span { display: inline-flex; align-items: center; gap: 4px; }
+.report-hub-card-footer span svg { width: 14px; height: 14px; }
+
+/* ===== 报告通用 ===== */
+.report-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.report-section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.report-section-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(8,127,137,.08); color: var(--primary); flex-shrink: 0; }
+.report-section-icon svg { width: 20px; height: 20px; }
+.report-section-header h2 { margin: 0; font-size: 18px; }
+.report-section-header p { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); }
+.report-sub-heading { font-size: 14px; margin: 0 0 12px; color: var(--text-primary); }
+.report-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.report-chart-container { background: var(--bg-subtle); border-radius: 10px; padding: 16px; }
+.report-chart-container h3 { margin: 0 0 8px; font-size: 14px; color: var(--text-secondary); }
+
+/* 指标卡片 */
+.report-metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.report-metric { padding: 14px; background: var(--bg-subtle); border-radius: 10px; text-align: center; }
+.report-metric small { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.report-metric strong { display: block; font-size: 24px; font-weight: 700; color: var(--text-primary); }
+.report-metric span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.report-metric.highlight-success strong { color: var(--success); }
+.report-metric.highlight-primary strong { color: var(--primary); }
+.report-metric.highlight-danger strong { color: var(--error); }
+.report-metric .score-fail { color: var(--error); }
+
+/* 能力列表 */
+.report-competency-list { display: flex; flex-direction: column; gap: 16px; }
+.report-competency-item { padding: 14px; background: var(--bg-subtle); border-radius: 10px; }
+.report-competency-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.report-competency-name { font-weight: 600; font-size: 14px; }
+.report-competency-score { margin-left: auto; font-weight: 700; font-size: 15px; color: var(--primary); }
+.report-competency-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+.report-competency-bar i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+.report-competency-detail { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+.report-level-badge { padding: 1px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #fff; }
+.report-comp-tag { padding: 6px 10px; border-radius: 6px; font-size: 12px; margin-top: 6px; line-height: 1.5; }
+.report-comp-strength { background: rgba(47,125,86,.08); color: var(--success); }
+.report-comp-gap { background: rgba(178,58,58,.06); color: var(--error); }
+.report-comp-suggestion { font-size: 12px; color: var(--text-secondary); margin-top: 6px; padding-left: 10px; border-left: 3px solid var(--primary); }
+.report-evidence-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.report-evidence-item { padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+.report-evidence-scene { font-weight: 600; color: var(--primary); }
+.report-evidence-action { margin-left: 8px; color: var(--text-muted); }
+.report-evidence-item p { margin: 4px 0 0; color: var(--text-secondary); line-height: 1.4; }
+
+/* 优势卡片 */
+.report-strength-list { display: flex; flex-direction: column; gap: 14px; }
+.report-strength-card { padding: 16px; background: var(--bg-subtle); border-radius: 10px; border-left: 4px solid var(--success); }
+.report-strength-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.report-strength-header svg { width: 18px; height: 18px; color: var(--success); }
+.report-strength-header h3 { margin: 0; font-size: 15px; }
+.report-strength-card p { margin: 0 0 8px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.report-data-support { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); padding: 6px 10px; background: rgba(8,127,137,.06); border-radius: 6px; }
+.report-data-support svg { width: 14px; height: 14px; color: var(--primary); flex-shrink: 0; }
+
+/* 问题卡片 */
+.report-weakness-list { display: flex; flex-direction: column; gap: 14px; }
+.report-weakness-card { padding: 16px; background: var(--bg-subtle); border-radius: 10px; border-left: 4px solid var(--error); }
+.report-weakness-header { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.report-weakness-header svg { width: 18px; height: 18px; color: var(--error); flex-shrink: 0; margin-top: 2px; }
+.report-weakness-header h3 { margin: 0; font-size: 15px; }
+.report-affected-badge { display: inline-block; margin-top: 4px; padding: 2px 8px; background: rgba(178,58,58,.08); color: var(--error); border-radius: 4px; font-size: 11px; font-weight: 600; }
+.report-weakness-card p { margin: 0 0 8px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.report-root-cause { font-size: 13px; color: var(--text-secondary); padding: 8px 10px; background: rgba(178,58,58,.04); border-radius: 6px; margin-bottom: 8px; line-height: 1.5; }
+.report-examples { font-size: 13px; color: var(--text-secondary); }
+.report-examples ul { margin: 4px 0 0; padding-left: 20px; }
+.report-examples li { margin-bottom: 4px; line-height: 1.5; }
+
+/* 分层学情 */
+.report-tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.report-tier-card { padding: 18px; border-radius: 10px; border: 1px solid var(--border); }
+.report-tier-card.tier-excellent { background: rgba(47,125,86,.04); border-color: rgba(47,125,86,.2); }
+.report-tier-card.tier-average { background: rgba(29,86,168,.04); border-color: rgba(29,86,168,.2); }
+.report-tier-card.tier-below { background: rgba(178,58,58,.04); border-color: rgba(178,58,58,.2); }
+.report-tier-header { margin-bottom: 14px; }
+.report-tier-header h3 { margin: 0 0 4px; font-size: 16px; }
+.report-tier-count { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.report-tier-range { display: block; font-size: 12px; color: var(--text-muted); }
+.report-tier-section { margin-bottom: 10px; }
+.report-tier-section strong { display: flex; align-items: center; gap: 4px; font-size: 13px; margin-bottom: 4px; }
+.report-tier-section strong svg { width: 14px; height: 14px; }
+.report-tier-section ul { margin: 0; padding-left: 20px; font-size: 12px; color: var(--text-secondary); }
+.report-tier-section li { margin-bottom: 3px; line-height: 1.5; }
+
+/* 改进方案 */
+.report-plan-list { display: flex; flex-direction: column; gap: 14px; }
+.report-plan-card { padding: 16px; background: var(--bg-subtle); border-radius: 10px; }
+.report-plan-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.report-plan-header h3 { margin: 0; font-size: 15px; }
+.report-priority { padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.priority-high { background: rgba(178,58,58,.08); color: var(--error); }
+.priority-medium { background: rgba(201,154,22,.08); color: var(--warning); }
+.priority-low { background: rgba(29,111,165,.08); color: var(--info); }
+.report-plan-actions { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.report-plan-actions ol { margin: 4px 0 0; padding-left: 20px; }
+.report-plan-actions li { margin-bottom: 4px; line-height: 1.5; }
+.report-plan-outcome { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--success); padding: 6px 10px; background: rgba(47,125,86,.06); border-radius: 6px; }
+.report-plan-outcome svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* 学生选择器 */
+.student-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.student-picker-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.student-picker-card:hover { border-color: var(--primary); box-shadow: 0 2px 12px rgba(8,127,137,.12); }
+.student-picker-card svg { width: 24px; height: 24px; color: var(--text-muted); }
+.student-picker-card strong { font-size: 14px; }
+.student-picker-card small { font-size: 11px; color: var(--text-muted); }
+.report-back-btn { margin-bottom: 16px; }
+
+/* 结果页证据标签 */
+.result-evidence-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.result-evidence-tag { padding: 2px 8px; background: rgba(8,127,137,.08); color: var(--primary); border-radius: 4px; font-size: 11px; }
+
+/* 错误分析 */
+.report-error-list { display: flex; flex-direction: column; gap: 14px; }
+.report-error-card { padding: 16px; border-radius: 10px; border: 1px solid var(--border); }
+.report-error-card.severity-critical { background: rgba(178,58,58,.04); border-color: rgba(178,58,58,.2); }
+.report-error-card.severity-moderate { background: rgba(201,154,22,.04); border-color: rgba(201,154,22,.2); }
+.report-error-card.severity-minor { background: rgba(29,111,165,.04); border-color: rgba(29,111,165,.2); }
+.report-error-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.report-error-header h3 { margin: 0; font-size: 15px; }
+.report-severity { padding: 1px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.severity-critical { background: rgba(178,58,58,.1); color: var(--error); }
+.severity-moderate { background: rgba(201,154,22,.1); color: var(--warning); }
+.severity-minor { background: rgba(29,111,165,.1); color: var(--info); }
+.report-error-competency { font-size: 12px; color: var(--text-muted); margin-left: auto; }
+.report-error-desc { margin: 0 0 8px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.report-error-correction { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; color: var(--text-secondary); padding: 8px 10px; background: rgba(47,125,86,.06); border-radius: 6px; line-height: 1.5; }
+.report-error-correction strong { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.report-error-correction svg { width: 14px; height: 14px; color: var(--success); flex-shrink: 0; }
+
+/* 综合评价 */
+.report-eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.report-eval-item { padding: 14px; background: var(--bg-subtle); border-radius: 10px; }
+.report-eval-item strong { display: block; font-size: 13px; margin-bottom: 6px; color: var(--primary); }
+.report-eval-item p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.report-overall-comment { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; background: rgba(8,127,137,.04); border: 1px solid rgba(8,127,137,.15); border-radius: 10px; }
+.report-overall-comment svg { width: 18px; height: 18px; color: var(--primary); flex-shrink: 0; margin-top: 2px; }
+.report-overall-comment p { margin: 0; font-size: 14px; color: var(--text-primary); line-height: 1.7; }
+
+/* 提升方案 */
+.report-improve-plan { display: flex; flex-direction: column; gap: 16px; }
+.report-plan-phase { padding: 16px; background: var(--bg-subtle); border-radius: 10px; }
+.report-plan-phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.report-plan-phase-header svg { width: 20px; height: 20px; color: var(--primary); flex-shrink: 0; }
+.report-plan-phase-header h3 { margin: 0; font-size: 15px; }
+.report-plan-phase-header span { font-size: 12px; color: var(--text-muted); }
+.report-plan-phase ol { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-secondary); }
+.report-plan-phase li { margin-bottom: 6px; line-height: 1.5; }
+.report-plan-resources { padding: 14px 16px; background: rgba(29,86,168,.04); border: 1px solid rgba(29,86,168,.15); border-radius: 10px; }
+.report-plan-resources strong { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 6px; }
+.report-plan-resources strong svg { width: 14px; height: 14px; color: var(--secondary); }
+.report-plan-resources ul { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-secondary); }
+.report-plan-resources li { margin-bottom: 4px; line-height: 1.5; }
+
+/* 报告响应式 */
+@media (max-width: 768px) {
+  .report-two-col { grid-template-columns: 1fr; }
+  .report-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .report-tier-grid { grid-template-columns: 1fr; }
+  .report-hub-grid { grid-template-columns: 1fr; }
+  .student-picker-grid { grid-template-columns: repeat(3, 1fr); }
+  .report-eval-grid { grid-template-columns: 1fr; }
+}
