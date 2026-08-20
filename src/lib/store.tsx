@@ -18,6 +18,8 @@ import type {
   ScenarioCompletionResult,
   ScenarioDraft,
   SceneResponse,
+  SceneConfig,
+  CaseScenarioConfig,
 } from '../scenario/types';
 import { createRecommendedRoute, evaluateAttempt } from './logic';
 
@@ -57,6 +59,7 @@ interface AppContextValue extends AppState {
   completeScenarioScene: (caseId: string, sceneId: string, response: SceneResponse) => ScenarioCompletionResult;
   selectScenarioScene: (caseId: string, sceneId: string) => void;
   resetScenario: (caseId: string) => void;
+  demoCompleteScenario: (caseId: string) => AttemptRecord;
   submitAttempt: (caseId: string, safetyPassed: boolean) => AttemptRecord;
   reviewAttempt: (id: string, score: number, reason: string) => void;
   markNotificationsRead: () => void;
@@ -87,6 +90,34 @@ function findCase(caseId: string): TrainingCase {
 
 function emptyLegacyAnswers(): StepAnswer[] {
   return steps.map((name) => ({ step: name, response: '', rationale: '' }));
+}
+
+function buildDemoResponse(scene: SceneConfig, config: CaseScenarioConfig, item: TrainingCase): SceneResponse {
+  const values: Record<string, string | string[] | number | boolean> = {};
+  for (const key of scene.validation.requiredKeys) {
+    const option = scene.options.find((o) => o.id === key);
+    if (option) { values[key] = option.label; continue; }
+    const contentItem = scene.content.items?.find((o) => o.id === key)
+      ?? scene.content.actions?.find((o) => o.id === key)
+      ?? scene.content.questions?.find((o) => o.id === key);
+    if (contentItem) { values[key] = contentItem.label; continue; }
+    const param = scene.content.parameters?.find((p) => p.id === key);
+    if (param) { values[key] = String(param.defaultValue ?? param.min + (param.max - param.min) * 0.7); continue; }
+    values[key] = scene.content.availableFacts?.[key] ?? `${key} 已确认`;
+  }
+  if (scene.type === 'actionSequencer') {
+    const order = (scene.content.actions ?? scene.options).map((o) => o.id);
+    values['sequence'] = order;
+  }
+  const reason = `${item.title}：已完成${scene.title}环节，操作符合${item.module}模块实训要求。`;
+  if (scene.type === 'handoffBuilder') {
+    return {
+      values,
+      reason,
+      customText: `${item.title}实训交接：已完成${item.module}模块全部实训环节。核验了病例资料与患者安全信息，确定了${item.knowledgePoints[0] ?? '核心'}技术路线，设定了扫描参数并进行了质量控制评估。遇到突发状况时已按应急流程处理。整体操作符合规范要求，请带教导师审核。`,
+    };
+  }
+  return { values, reason };
 }
 
 function readState(): AppState {
@@ -162,6 +193,36 @@ export function AppProvider({ children }: { children: ReactNode }) {
     resetScenario(caseId) {
       const config = getScenarioConfig(findCase(caseId));
       update({ ...state, draft: createScenarioDraft(config) });
+    },
+    demoCompleteScenario(caseId) {
+      const item = findCase(caseId);
+      const config = getScenarioConfig(item);
+      let draft = createScenarioDraft(config);
+      for (const scene of config.scenes) {
+        const response = buildDemoResponse(scene, config, item);
+        draft = applySceneResponse(draft, config, scene.id, response);
+        const result = completeScene(draft, config, scene.id);
+        draft = result.draft;
+      }
+      const safetyPassed = draft.sceneStates[`${config.caseId}-event`]?.status !== 'blocked';
+      const evaluation = toAttemptEvaluation(evaluateScenarioDraft(config, draft, safetyPassed));
+      const answers = buildHandoffAnswers(draft);
+      const attempt: AttemptRecord = {
+        id: `${caseId}-demo-${Date.now()}`,
+        caseId,
+        submittedAt: new Date().toISOString(),
+        answers,
+        evaluation,
+        processEvidence: draft.evidence,
+        sceneTrace: draft.sceneStates,
+      };
+      update({
+        ...state,
+        attempts: [attempt, ...state.attempts],
+        draft: null,
+        passedCaseIds: evaluation.passed ? [...new Set([...state.passedCaseIds, caseId])] : state.passedCaseIds,
+      });
+      return attempt;
     },
     submitAttempt(caseId, safetyPassed) {
       let answers: StepAnswer[];

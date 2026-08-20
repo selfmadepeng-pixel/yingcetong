@@ -1097,3 +1097,62 @@ legend { margin-bottom: 12px; font-size: 14px; font-weight: 650; }
 .dossier-image-grid img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; cursor: pointer; transition: opacity .15s; }
 .dossier-image-grid img:hover { opacity: .9; }
 .dossier-image-grid figcaption { padding: 6px 8px; font-size: 11px; color: var(--text-muted); background: var(--surface); text-align: center; line-height: 1.3; }
+
+/* ===== 一键演示按钮 ===== */
+.demo-btn { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; border-style: dashed !important; color: var(--teal) !important; border-color: var(--teal) !important; }
+.demo-btn:hover { background: rgba(45,212,191,.08) !important; }
+
+/* ===== 学生个人报告（复盘与成长） ===== */
+.my-report-section { margin-top: 20px; }
+.my-report-toggle { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .15s; }
+.my-report-toggle:hover { border-color: var(--teal); }
+.my-report-toggle h2 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
+.my-report-toggle h2 svg { width: 20px; height: 20px; color: var(--teal); }
+.my-report-toggle p { margin: 0; font-size: 13px; color: var(--text-muted); }
+.chevron-icon { display: flex; color: var(--text-muted); transition: transform .2s; }
+.chevron-icon.open { transform: rotate(90deg); }
+.my-report-body { margin-top: 12px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+
+/* ===== 报告组件通用 ===== */
+.report-comp-list { display: flex; flex-direction: column; gap: 10px; }
+.report-comp-item { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.report-comp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.report-comp-name { font-weight: 700; font-size: 14px; color: var(--text); }
+.report-comp-score { font-weight: 800; font-size: 16px; color: var(--teal); margin-left: auto; }
+.report-comp-level { padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+.level-excellent { background: rgba(74,222,128,.15); color: #4ade80; }
+.level-good { background: rgba(96,165,250,.15); color: #60a5fa; }
+.level-fair { background: rgba(250,204,21,.15); color: #facc15; }
+.level-weak { background: rgba(251,146,60,.15); color: #fb923c; }
+.level-poor { background: rgba(248,113,113,.15); color: #f87171; }
+.report-comp-analysis { margin: 0 0 8px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.report-comp-evidence { display: flex; flex-wrap: wrap; gap: 6px; }
+.evidence-chip { padding: 3px 10px; border-radius: 6px; background: rgba(45,212,191,.1); color: var(--teal); font-size: 12px; }
+.report-eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.report-eval-card { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.report-eval-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 700; font-size: 14px; color: var(--text); }
+.report-eval-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.report-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.report-plan-col h4 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--text); }
+.report-plan-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.report-plan-col li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.report-plan-col li svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--teal); }
+.report-schedule { margin-top: 16px; }
+.report-schedule h4 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--text); }
+.report-schedule-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.report-schedule-row { display: grid; grid-template-columns: 100px 1fr 1fr; border-bottom: 1px solid var(--line); }
+.report-schedule-row:last-child { border-bottom: none; }
+.report-schedule-row.header { background: rgba(255,255,255,.04); font-weight: 700; }
+.report-schedule-row span { padding: 10px 14px; font-size: 13px; color: var(--text); }
+.report-schedule-row.header span { color: var(--text); font-size: 12px; }
+.section-desc { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+/* ===== 教师工作台报告快捷入口 ===== */
+.report-quick-access { margin-top: 20px; }
+.report-quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.report-quick-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.report-quick-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.report-quick-module { font-size: 12px; color: var(--text-muted); }
+.report-quick-card strong { font-size: 14px; color: var(--text); line-height: 1.4; }
+.report-quick-link { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--teal); font-weight: 600; }
+.report-quick-link svg { width: 14px; height: 14px; }

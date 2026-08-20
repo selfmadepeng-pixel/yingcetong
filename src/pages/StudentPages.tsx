@@ -1,6 +1,7 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronRight, Circle, Clock3, Compass, FileCheck2, LockKeyhole, Medal, RotateCcw, ShieldAlert, Sparkles, Target, TrendingUp } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronRight, Circle, Clock3, Compass, FileCheck2, LockKeyhole, Medal, RotateCcw, ShieldAlert, Sparkles, Target, TrendingUp, Zap } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { generateStudentReport, type StudentReport } from '../lib/report';
 import casesData from '../data/cases.generated.json';
 import { useApp } from '../lib/store';
 import { getLevelState } from '../lib/logic';
@@ -76,8 +77,14 @@ export function ModulePage() {
 export function CaseBriefPage() {
   const { caseId } = useParams();
   const item = findCase(caseId);
+  const app = useApp();
+  const navigate = useNavigate();
   const [accepted, setAccepted] = useState(false);
-  return <main className="page case-brief-page"><Link className="back-link" to={`/student/module/${encodeURIComponent(item.module)}`}><ArrowLeft />返回章节</Link><div className="brief-grid"><section><div className="case-meta"><span>案例 {item.id}</span><span>预计 25 分钟</span><span>难度 · 适中</span></div><h1>{item.title}</h1><p className="opening-quote">{item.opening}</p><div className="content-section"><h2>本关任务</h2><p>{item.requirement}</p></div><div className="content-section"><h2>核心知识点</h2><div className="tag-row">{item.knowledgePoints.map((point) => <span key={point}>{point}</span>)}</div></div></section><aside className="brief-aside"><div className="role-box"><BrainCircuit /><div><small>你的导师</small><strong>{item.agentRole}</strong><p>每轮最多提出一个关键问题，不代替你提交答案。</p></div></div><div className="rubric-list"><h2>评价构成</h2>{item.rubrics.map((rubric) => <div key={rubric.name}><span>{rubric.name}</span><strong>{rubric.points} 分</strong></div>)}</div><label className="safety-ack"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} /><span><strong>我已阅读安全边界</strong><small>涉及患者状态变化时停止检查并按授权流程上报。</small></span></label><Link aria-disabled={!accepted} className={`button primary wide ${!accepted ? 'disabled' : ''}`} to={accepted ? `/student/case/${item.id}/work` : '#'}>进入实训<ArrowRight /></Link></aside></div></main>;
+  const handleDemo = () => {
+    app.demoCompleteScenario(item.id);
+    navigate(`/student/case/${item.id}/result`);
+  };
+  return <main className="page case-brief-page"><Link className="back-link" to={`/student/module/${encodeURIComponent(item.module)}`}><ArrowLeft />返回章节</Link><div className="brief-grid"><section><div className="case-meta"><span>案例 {item.id}</span><span>预计 25 分钟</span><span>难度 · 适中</span></div><h1>{item.title}</h1><p className="opening-quote">{item.opening}</p><div className="content-section"><h2>本关任务</h2><p>{item.requirement}</p></div><div className="content-section"><h2>核心知识点</h2><div className="tag-row">{item.knowledgePoints.map((point) => <span key={point}>{point}</span>)}</div></div></section><aside className="brief-aside"><div className="role-box"><BrainCircuit /><div><small>你的导师</small><strong>{item.agentRole}</strong><p>每轮最多提出一个关键问题，不代替你提交答案。</p></div></div><div className="rubric-list"><h2>评价构成</h2>{item.rubrics.map((rubric) => <div key={rubric.name}><span>{rubric.name}</span><strong>{rubric.points} 分</strong></div>)}</div><label className="safety-ack"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} /><span><strong>我已阅读安全边界</strong><small>涉及患者状态变化时停止检查并按授权流程上报。</small></span></label><Link aria-disabled={!accepted} className={`button primary wide ${!accepted ? 'disabled' : ''}`} to={accepted ? `/student/case/${item.id}/work` : '#'}>进入实训<ArrowRight /></Link><button className="button ghost wide demo-btn" onClick={handleDemo}><Zap /> 一键演示（自动完成全部流程）</button></aside></div></main>;
 }
 
 export function CaseWorkPage() {
@@ -134,6 +141,13 @@ export function CaseResultPage() {
 export function ReviewBookPage() {
   const app = useApp();
   const [reviewMode, setReviewMode] = useState<'remediation' | 'history'>('remediation');
+  const [showMyReport, setShowMyReport] = useState(false);
+  const studentReport = useMemo(() => {
+    if (!app.attempts.length) return null;
+    const latest = app.attempts[0];
+    const item = findCase(latest.caseId);
+    return generateStudentReport(app.user?.name ?? '林同学', item, app.attempts.filter((a) => a.caseId === latest.caseId));
+  }, [app.attempts, app.user?.name]);
   const competencies = [{ name: '临床依据', value: 82 }, { name: '技术路线', value: 76 }, { name: '参数设定', value: 68 }, { name: '质量控制', value: 72 }, { name: '应急预案', value: 61 }];
   return <main className="page review-growth-page">
     <div className="page-heading"><div><p className="eyebrow">复盘、补训与学习证据</p><h1>复盘与成长</h1><p>在一个页面处理待补训任务，并查看能力变化与阶段成果。</p></div><button className="button secondary">导出学习报告</button></div>
@@ -160,5 +174,58 @@ export function ReviewBookPage() {
       <section className="growth-column"><div className="competency-panel"><div className="section-heading"><div><h2>五项能力</h2><p>最近 30 天 · 已评价 3 个案例</p></div><span className="demo-badge">本地演示数据</span></div>{competencies.map((item) => <div className="competency-row" key={item.name}><span>{item.name}</span><div><i style={{ width: `${item.value}%` }} /></div><strong>{item.value}</strong></div>)}</div><aside className="growth-next"><Target /><p className="eyebrow">下一项提升建议</p><h2>把应急处置写成可执行闭环</h2><p>优先完成急诊胸部与循环案例，训练停止检查、团队上报与记录。</p><Link className="button primary" to="/student/module/胸部与循环">前往推荐模块<ArrowRight /></Link></aside></section>
     </div>
     <section className="achievement-band"><div><Medal /><span><strong>标准化起步</strong><small>完成 3 个基础案例</small></span></div><div><Clock3 /><span><strong>连续学习 2 周</strong><small>来源于真实提交记录</small></span></div><div><CheckCircle2 /><span><strong>安全核验 2 次通过</strong><small>关键安全项无失败</small></span></div></section>
+    {studentReport && <section className="my-report-section">
+      <div className="my-report-toggle" onClick={() => setShowMyReport(!showMyReport)} role="button" tabIndex={0}>
+        <div><h2><FileCheck2 /> 我的个人报告</h2><p>基于「{studentReport.caseTitle}」实训数据生成 · 综合 {studentReport.performance.score} 分 · {studentReport.performance.passed ? '已通过' : '待提升'}</p></div>
+        <span className={`chevron-icon ${showMyReport ? 'open' : ''}`}><ChevronRight /></span>
+      </div>
+      {showMyReport && <div className="my-report-body">
+        <div className="content-section">
+          <h2>个人能力诊断</h2>
+          <div className="report-comp-list">
+            {studentReport.competencyDiagnosis.map((c) => {
+              const levelClass = c.level === '优秀' ? 'excellent' : c.level === '良好' ? 'good' : c.level === '合格' ? 'fair' : c.level === '薄弱' ? 'weak' : 'poor';
+              return (
+              <div key={c.name} className="report-comp-item">
+                <div className="report-comp-header"><span className="report-comp-name">{c.name}</span><span className="report-comp-score">{c.score}/{c.maxScore}分</span><span className={`report-comp-level level-${levelClass}`}>{c.level}</span></div>
+                <p className="report-comp-analysis">{c.suggestion}</p>
+                {c.strengths.length > 0 && <div className="report-comp-evidence">{c.strengths.map((s, i) => <span key={i} className="evidence-chip">{s}</span>)}</div>}
+                {c.gaps.length > 0 && <div className="report-comp-evidence" style={{marginTop: 4}}>{c.gaps.map((g, i) => <span key={i} className="evidence-chip" style={{background: 'rgba(248,113,113,.1)', color: '#f87171'}}>{g}</span>)}</div>}
+              </div>);
+            })}
+          </div>
+        </div>
+        {studentReport.errorAnalysis.length > 0 && <div className="content-section">
+          <h2>错题复盘</h2>
+          <div className="report-comp-list">
+            {studentReport.errorAnalysis.map((err, i) => (
+              <div key={i} className="report-comp-item">
+                <div className="report-comp-header"><span className="report-comp-name">{err.category}</span><span className={`report-comp-level level-${err.severity === 'critical' ? 'poor' : err.severity === 'moderate' ? 'weak' : 'fair'}`}>{err.severity === 'critical' ? '严重' : err.severity === 'moderate' ? '中等' : '轻微'}</span></div>
+                <p className="report-comp-analysis">{err.description}</p>
+                <p className="report-comp-analysis" style={{color: 'var(--teal)'}}>{err.correction}</p>
+              </div>
+            ))}
+          </div>
+        </div>}
+        <div className="content-section">
+          <h2>综合评价</h2>
+          <div className="report-eval-grid">
+            <div className="report-eval-card"><div className="report-eval-header"><span>学习态度</span></div><p>{studentReport.comprehensiveEvaluation.attitude}</p></div>
+            <div className="report-eval-card"><div className="report-eval-header"><span>答题效率</span></div><p>{studentReport.comprehensiveEvaluation.efficiency}</p></div>
+            <div className="report-eval-card"><div className="report-eval-header"><span>解题方法</span></div><p>{studentReport.comprehensiveEvaluation.methodology}</p></div>
+            <div className="report-eval-card"><div className="report-eval-header"><span>学习稳定性</span></div><p>{studentReport.comprehensiveEvaluation.stability}</p></div>
+          </div>
+          <p className="section-desc" style={{marginTop: 12}}>{studentReport.comprehensiveEvaluation.overallComment}</p>
+        </div>
+        <div className="content-section">
+          <h2>个性化提升方案</h2>
+          <div className="report-plan-grid">
+            <div className="report-plan-col"><h4>短期目标（{studentReport.improvementPlan.shortTerm.timeline}）</h4><p style={{margin: '0 0 8px', fontSize: 13, color: 'var(--text)', fontWeight: 600}}>{studentReport.improvementPlan.shortTerm.goal}</p><ul>{studentReport.improvementPlan.shortTerm.actions.map((a, i) => <li key={i}><CheckCircle2 /> {a}</li>)}</ul></div>
+            <div className="report-plan-col"><h4>中期目标（{studentReport.improvementPlan.midTerm.timeline}）</h4><p style={{margin: '0 0 8px', fontSize: 13, color: 'var(--text)', fontWeight: 600}}>{studentReport.improvementPlan.midTerm.goal}</p><ul>{studentReport.improvementPlan.midTerm.actions.map((a, i) => <li key={i}><CheckCircle2 /> {a}</li>)}</ul></div>
+            <div className="report-plan-col"><h4>推荐资源</h4><ul>{studentReport.improvementPlan.resources.map((r, i) => <li key={i}><BookOpen /> {r}</li>)}</ul></div>
+          </div>
+        </div>
+      </div>}
+    </section>}
   </main>;
 }

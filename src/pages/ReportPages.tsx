@@ -76,8 +76,8 @@ export function ClassReportPage() {
       <div className="page-heading teacher-heading">
         <div>
           <p className="eyebrow">{item.module} · {item.chapter}</p>
-          <h1>{item.title} — 训练成果报告</h1>
-          <p>班级整体画像与学生个人详细报告。</p>
+          <h1>班级学情画像</h1>
+          <p>{item.title} · 班级整体画像与学生个人详细报告。</p>
         </div>
         <button className="button secondary"><Download />导出报告</button>
       </div>
