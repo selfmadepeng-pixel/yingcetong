@@ -1,3 +1,4 @@
+import { useEffect, useRef, type MouseEvent } from 'react';
 import { Bell, BookOpenCheck, BrainCircuit, Compass, GraduationCap, LibraryBig, LogOut, Menu, NotebookTabs, Route } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../lib/store';
@@ -18,13 +19,27 @@ export function AppShell({ role }: { role: 'student' | 'teacher' }) {
   const navigate = useNavigate();
   const location = useLocation();
   const isTrainingSelection = role === 'student' && location.pathname === '/student';
+  const lastCaseRouteRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/student/case/')) {
+      lastCaseRouteRef.current = location.pathname;
+    }
+  }, [location.pathname]);
+
+  const handleTrainingClick = (e: MouseEvent) => {
+    if (location.pathname === '/student/review' && lastCaseRouteRef.current) {
+      e.preventDefault();
+      navigate(lastCaseRouteRef.current);
+    }
+  };
   return (
     <div className={`app-shell ${role}${isTrainingSelection ? ' training-selection' : ''}`}>
       <aside className="sidebar">
         <NavLink className="shell-brand" to={role === 'student' ? '/student' : '/teacher'} aria-label="影策通首页"><span className="brand-mark">影</span><span className="brand-name">影策通</span></NavLink>
         <nav aria-label={role === 'student' ? '学生导航' : '教师导航'}>
           {role === 'student'
-            ? studentLinks.map(({ to, label, icon: Icon, ...rest }) => <NavLink key={to} to={to} {...rest}><Icon /><span>{label}</span></NavLink>)
+            ? studentLinks.map(({ to, label, icon: Icon, ...rest }) => <NavLink key={to} to={to} {...rest} onClick={to === '/student' ? handleTrainingClick : undefined}><Icon /><span>{label}</span></NavLink>)
             : teacherLinks.map(({ to, label, icon: Icon, paths }) => {
               const active = paths.some((path) => location.pathname === path || (path !== '/teacher' && location.pathname.startsWith(`${path}/`)));
               return <Link key={to} to={to} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}><Icon /><span>{label}</span></Link>;
@@ -43,7 +58,7 @@ export function AppShell({ role }: { role: 'student' | 'teacher' }) {
         </header>
         <div className={`page-scroll${isTrainingSelection ? '' : ' illustrated-background'}`}><Outlet /></div>
       </div>
-      {role === 'student' && <nav className="bottom-nav" aria-label="移动端学生导航">{studentLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to}><Icon /><span>{label}</span></NavLink>)}</nav>}
+      {role === 'student' && <nav className="bottom-nav" aria-label="移动端学生导航">{studentLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} onClick={to === '/student' ? handleTrainingClick : undefined}><Icon /><span>{label}</span></NavLink>)}</nav>}
     </div>
   );
 }
