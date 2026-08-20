@@ -2,14 +2,12 @@
 
 ## 项目概述
 
-医学影像 AI 实习实训平台。包含学生端（S01-S09 实训闯关）和教师端（T01-T09 教学管理），内置 63 个医学影像实训案例。纯前端演示应用，通过本地状态模拟后端服务。
+医学影像 AI 实习实训平台。包含学生端（S01-S09 实训闯关）和教师端（T01-T09 教学管理），内置 63 个医学影像实训案例。前端 React SPA + Express 后端 API（AI 助手聊天），通过 coze-coding-dev-sdk 调用豆包大模型。
 
 ## 技术栈
 
-- **框架**: Vite 8 + React 19 + TypeScript 7
-- **路由**: react-router-dom 7
-- **图表**: recharts 3
-- **图标**: lucide-react
+- **前端**: Vite 8 + React 19 + TypeScript 7 + react-router-dom 7 + recharts 3 + lucide-react
+- **后端**: Express 5 + coze-coding-dev-sdk（豆包大模型 LLM）
 - **样式**: 原生 CSS（index.css）
 - **测试**: vitest + @testing-library/react
 - **包管理器**: pnpm
@@ -25,7 +23,9 @@
 │   ├── build.sh              # 预览构建（安装依赖 + 导入案例）
 │   ├── run.sh                # 预览启动（vite dev server）
 │   ├── deploy_build.sh       # 部署构建（安装 + 导入 + vite build）
-│   └── deploy_run.sh         # 部署运行（serve dist）
+│   └── deploy_run.sh         # 部署运行（tsx server/index.ts）
+├── server/
+│   └── index.ts              # Express API 服务器（/api/chat LLM 端点 + 静态文件）
 ├── src/
 │   ├── main.tsx              # 应用入口
 │   ├── App.tsx               # 路由与角色守卫
@@ -50,10 +50,11 @@
 - **角色路由**: 学生端 `/student/*`，教师端 `/teacher/*`，路由守卫在 `App.tsx`
 - **报告系统**: `src/lib/report.ts` 报告数据生成 → `src/pages/ReportPages.tsx` 报告页面（班级画像 + 个人报告）
 - **教师端报告路由**: `/teacher/report`（报告中心）、`/teacher/report/:caseId`（班级/个人报告）
+- **AI 助手**: `src/components/AIAssistant.tsx` 聊天面板 → `server/index.ts` `/api/chat` SSE 流式端点 → coze-coding-dev-sdk 调用豆包模型
 
 ## 运行与预览
 
-- **预览**: `bash scripts/run.sh`（vite dev server，端口从 `.preview` 读取，默认 5000）
+- **预览**: `bash scripts/run.sh`（同时启动 tsx API 服务器 :3001 + Vite dev server :5000）
 - **构建**: `pnpm build`（tsc + vite build，产物在 `dist/`）
 - **测试**: `pnpm test`（vitest）
 - **类型检查**: `pnpm typecheck`
@@ -62,8 +63,8 @@
 ## 部署
 
 - **构建**: `bash scripts/deploy_build.sh`（安装依赖 + 导入案例 + vite build）
-- **运行**: `bash scripts/deploy_run.sh`（npx serve dist -l 5000）
-- **部署类型**: service / web（纯前端，构建产物由静态服务器承载）
+- **运行**: `bash scripts/deploy_run.sh`（tsx server/index.ts，Express 同时提供 API 和静态文件）
+- **部署类型**: service / web（Express 服务器承载前端静态文件 + /api/chat 端点）
 
 ## 用户偏好与长期约束
 
@@ -77,3 +78,5 @@
 - vite.config.ts 中不硬编码端口，由启动命令的 `--port` 参数控制
 - handoffScene 的 evidenceMapping 已设为空数组，避免交接说明重复映射到所有能力维度
 - 学生端结果页使用 competencyData 从 processEvidence 计算各维度得分，不再均匀分配
+- Express 5 不支持 `app.get('*')` 通配符路由，使用 `app.use()` 作为 SPA 回退
+- AI 助手使用 SSE 流式响应，前端通过 Vite proxy `/api` → `localhost:3001` 转发到 Express

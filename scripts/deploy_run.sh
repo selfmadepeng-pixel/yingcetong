@@ -6,5 +6,6 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_DIR"
 
 PORT="${DEPLOY_RUN_PORT:-5000}"
+export API_PORT="$PORT"
 
-exec pnpm exec serve dist -l "$PORT"
+exec pnpm exec tsx server/index.ts

@@ -7,6 +7,7 @@ import type { ScenarioDraft, ScenarioValue, SceneConfig, SceneResponse } from '.
 import type { TrainingCase } from '../../types';
 import { isScenarioDraft, useApp } from '../../lib/store';
 import { ScenarioInteractions } from './ScenarioInteractions';
+import { AIAssistant } from '../AIAssistant';
 
 function initialResponse(scene: SceneConfig, draft: ScenarioDraft): SceneResponse {
   const saved = draft.sceneStates[scene.id]?.response;
@@ -114,6 +115,17 @@ export function ScenarioWorkspace({ item }: { item: TrainingCase }) {
 
       <button className="mentor-fab" type="button" aria-expanded={mentorOpen} aria-label="打开 AI 导师" onClick={() => setMentorOpen((open) => !open)}><BrainCircuit /></button>
       {mentorOpen && <aside className="scenario-mentor" aria-label="AI 导师提示"><header><div><Sparkles /><span><strong>{item.agentRole}</strong><small>基于当前配置提示</small></span></div><button className="icon-button" type="button" aria-label="关闭 AI 导师" onClick={() => setMentorOpen(false)}><X /></button></header><p>{errors[0] ?? scene.hints[0] ?? '先处理会改变安全性和后续路径的条件。'}</p><div className="mentor-boundary">导师不会补写未配置的病例事实，也不会替你生成诊断结论。</div></aside>}
+
+      <AIAssistant caseContext={{
+        caseTitle: item.title,
+        module: item.module,
+        chapter: item.chapter,
+        knowledgePoints: item.knowledgePoints,
+        requirement: item.requirement,
+        currentScene: scene.title,
+        completedScenes: config.scenes.filter((s) => draft.sceneStates[s.id]?.status === 'completed').map((s) => s.title),
+        studentRole: item.studentRole,
+      }} />
     </div>
 
     <nav className="scene-route" aria-label="案例场景路线">{config.scenes.map((entry, index) => {
