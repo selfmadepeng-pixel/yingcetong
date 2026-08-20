@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, ChevronRight, CircleDot, CloudOff, FileText, Pause, RotateCcw, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, ChevronRight, CircleDot, CloudOff, Expand, FileText, Pause, RotateCcw, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getScenarioConfig, interactionLabels } from '../../scenario/config';
@@ -8,6 +8,13 @@ import type { TrainingCase } from '../../types';
 import { isScenarioDraft, useApp } from '../../lib/store';
 import { ScenarioInteractions } from './ScenarioInteractions';
 import { AIAssistant } from '../AIAssistant';
+
+const caseImages: Record<string, { src: string; label: string }[]> = {
+  '51': [
+    { src: '/assets/case-51-ct-left.png', label: 'CT 肺窗（上叶层面）' },
+    { src: '/assets/case-51-ct-right.png', label: 'CT 肺窗（中叶层面）' },
+  ],
+};
 
 function initialResponse(scene: SceneConfig, draft: ScenarioDraft): SceneResponse {
   const saved = draft.sceneStates[scene.id]?.response;
@@ -96,6 +103,7 @@ export function ScenarioWorkspace({ item }: { item: TrainingCase }) {
         <section><h2>角色与任务</h2><p>{item.studentRole}</p><strong>{item.requirement}</strong></section>
         <section><h2>当前已知</h2><p>{item.opening}</p>{scene.content.dossierFacts?.map((fact) => <p className="dossier-fact" key={fact}><CircleDot />{fact}</p>)}</section>
         <section><h2>知识依据</h2><div className="dossier-tags">{item.knowledgePoints.map((point) => <span key={point}>{point}</span>)}</div><details><summary>查看课程知识库</summary><p>{item.knowledgeBase}</p></details></section>
+        {caseImages[item.id] && <section className="dossier-images"><h2>影像资料</h2><div className="dossier-image-grid">{caseImages[item.id].map((img) => <figure key={img.src}><img src={img.src} alt={img.label} loading="lazy" /><figcaption>{img.label}</figcaption></figure>)}</div></section>}
         {draft.riskFlags.length > 0 && <section className="risk-section"><h2>待复核变化</h2>{draft.riskFlags.map((flag) => <p key={flag}><AlertCircle />{flag}</p>)}</section>}
       </aside>
 
