@@ -8,13 +8,7 @@ import type { TrainingCase } from '../../types';
 import { isScenarioDraft, useApp } from '../../lib/store';
 import { ScenarioInteractions } from './ScenarioInteractions';
 import { AIAssistant } from '../AIAssistant';
-
-const caseImages: Record<string, { src: string; label: string }[]> = {
-  '51': [
-    { src: '/assets/case-51-ct-left.png', label: 'CT 肺窗（上叶层面）' },
-    { src: '/assets/case-51-ct-right.png', label: 'CT 肺窗（中叶层面）' },
-  ],
-};
+import { caseImages } from '../../scenario/caseAssets';
 
 function initialResponse(scene: SceneConfig, draft: ScenarioDraft): SceneResponse {
   const saved = draft.sceneStates[scene.id]?.response;

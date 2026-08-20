@@ -1,6 +1,7 @@
 import { AlertTriangle, ArrowDown, ArrowUp, Check, ImageOff, MessageCircleQuestion, SlidersHorizontal } from 'lucide-react';
 import type { ReactElement } from 'react';
 import type { Competency, InteractionType, ProcessEvidence, ScenarioDraft, SceneConfig, SceneResponse, ScenarioValue } from '../../scenario/types';
+import { caseImages } from '../../scenario/caseAssets';
 
 interface InteractionProps {
   scene: SceneConfig;
@@ -105,10 +106,11 @@ function ProtocolConsole({ scene, response, onChange }: InteractionProps) {
   </section>;
 }
 
-function QualityLab({ scene, response, onChange }: InteractionProps) {
+function QualityLab({ scene, response, draft, onChange }: InteractionProps) {
+  const images = caseImages[draft.caseId];
   return <section className="interaction-block quality-lab">
-    <div className="interaction-title"><div><span>04</span><div><h2>图像质控台</h2><p>观察教学示意，标出问题后判断是否需要复核或重做。</p></div></div><small>非真实患者图像</small></div>
-    <div className="teaching-images"><div><span>A</span><div className="mock-radiograph"><i /></div><small>教学示意 A</small></div><div><span>B</span><div className="mock-radiograph shifted"><i /></div><small>教学示意 B</small></div></div>
+    <div className="interaction-title"><div><span>04</span><div><h2>图像质控台</h2><p>{images ? '观察影像资料，标出问题后判断是否需要复核或重做。' : '观察教学示意，标出问题后判断是否需要复核或重做。'}</p></div></div><small>{images ? '教学影像' : '非真实患者图像'}</small></div>
+    <div className="teaching-images">{images ? images.map((img, i) => <div key={img.src}><span>{String.fromCharCode(65 + i)}</span><div className="case-image-frame"><img src={img.src} alt={img.label} /></div><small>{img.label}</small></div>) : <><div><span>A</span><div className="mock-radiograph"><i /></div><small>教学示意 A</small></div><div><span>B</span><div className="mock-radiograph shifted"><i /></div><small>教学示意 B</small></div></>}</div>
     <div className="quality-controls"><fieldset><legend>观察到的主要问题</legend><div className="chip-options">{scene.options.map((option) => <button type="button" key={option.id} aria-pressed={response.values.defect === option.id} onClick={() => onChange(withValue(response, 'defect', option.id))}>{option.label}</button>)}</div></fieldset><fieldset><legend>可接受性判断</legend><div className="chip-options">{[['acceptable', '可接受'], ['limited', '有限接受'], ['redo', '需按授权流程重做']].map(([value, label]) => <button type="button" key={value} aria-pressed={response.values.decision === value} onClick={() => onChange(withValue(response, 'decision', value))}>{label}</button>)}</div></fieldset></div>
     {scene.content.teacherAssetStatus === 'missing_review' && <div className="asset-warning"><ImageOff /><span>图像资源加载失败，已保留文字任务并标记教师复核。</span></div>}
   </section>;
