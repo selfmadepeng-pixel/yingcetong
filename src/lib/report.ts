@@ -142,6 +142,8 @@ function hashCode(str: string): number {
   for (let i = 0; i < str.length; i++) {
     hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
   }
+  // xorshift 混淆，避免仅末位不同的 seed 产生聚集的随机值
+  hash ^= hash << 13; hash ^= hash >>> 17; hash ^= hash << 5;
   return Math.abs(hash);
 }
 
@@ -152,7 +154,7 @@ function seededRandom(seed: string, index: number): number {
 
 function generateScore(seed: string, index: number, base: number, spread: number): number {
   const r = seededRandom(seed, index);
-  return Math.round(base + (r - 0.5) * spread);
+  return Math.max(30, Math.min(100, Math.round(base + (r - 0.5) * spread)));
 }
 
 /* ---------- 班级报告生成 ---------- */
@@ -386,7 +388,7 @@ export function generateStudentReport(
 
   const competencyDiagnosis = COMPETENCIES.map((name, i) => {
     const compEvidence = evidence.filter((e) => e.competency === name);
-    const compScore = generateScore(seed, 10 + i, baseScore, 20);
+    const compScore = generateScore(seed, 10 + i, baseScore - 3, 16);
     const maxForComp = 100;
     const level = compScore >= 90 ? '优秀' : compScore >= 80 ? '良好' : compScore >= 70 ? '合格' : compScore >= 55 ? '薄弱' : '未掌握';
 

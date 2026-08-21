@@ -80,6 +80,7 @@
 - vite.config.ts 中不硬编码端口，由启动命令的 `--port` 参数控制
 - handoffScene 的 evidenceMapping 已设为空数组，避免交接说明重复映射到所有能力维度
 - 学生端结果页使用 competencyData 从 processEvidence 计算各维度得分，不再均匀分配
+- 报告模拟分数统一走 `generateScore`（clamp 30-100，维度分以 base-3 为中心 ±8 波动）；`hashCode` 带 xorshift 混淆，勿绕过或改回朴素 hash（相邻 seed 会聚集导致各维度同分甚至超 100）
 - Express 5 不支持 `app.get('*')` 通配符路由，使用 `app.use()` 作为 SPA 回退
 - AI 助手使用 SSE 流式响应，前端通过 Vite proxy `/api` → `localhost:3001` 转发到 Express
 - CSS 变量以 `:root` 主变量为准（`--border`/`--primary`/`--text-primary` 等）；`--line`/`--teal`/`--text`/`--bg-card` 是历史别名，已在 `:root` 补定义，新代码统一用主变量
