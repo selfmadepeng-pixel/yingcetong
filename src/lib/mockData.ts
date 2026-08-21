@@ -67,7 +67,7 @@ function genScore(seed: string, idx: number, base: number, spread: number): numb
   return Math.max(35, Math.min(100, Math.round(base + (rand(seed, idx) - 0.5) * spread)));
 }
 
-/* ---------- 12 名学生 ---------- */
+/* ---------- 26 名学生 ---------- */
 
 const STUDENT_DEFS: { name: string; id: string; gender: '男' | '女'; base: number }[] = [
   { name: '林晓雯', id: '2024001', gender: '女', base: 88 },
@@ -82,6 +82,20 @@ const STUDENT_DEFS: { name: string; id: string; gender: '男' | '女'; base: num
   { name: '钱志远', id: '2024010', gender: '男', base: 74 },
   { name: '许文静', id: '2024011', gender: '女', base: 87 },
   { name: '何俊杰', id: '2024012', gender: '男', base: 66 },
+  { name: '冯浩宇', id: '2024013', gender: '男', base: 80 },
+  { name: '褚欣怡', id: '2024014', gender: '女', base: 72 },
+  { name: '卫子轩', id: '2024015', gender: '男', base: 65 },
+  { name: '蒋雨泽', id: '2024016', gender: '男', base: 84 },
+  { name: '沈诗涵', id: '2024017', gender: '女', base: 90 },
+  { name: '韩明轩', id: '2024018', gender: '男', base: 69 },
+  { name: '杨若曦', id: '2024019', gender: '女', base: 77 },
+  { name: '朱天佑', id: '2024020', gender: '男', base: 81 },
+  { name: '秦语嫣', id: '2024021', gender: '女', base: 86 },
+  { name: '尤浩然', id: '2024022', gender: '男', base: 61 },
+  { name: '曹雅静', id: '2024023', gender: '女', base: 74 },
+  { name: '严子豪', id: '2024024', gender: '男', base: 68 },
+  { name: '华梦琪', id: '2024025', gender: '女', base: 82 },
+  { name: '金志强', id: '2024026', gender: '男', base: 70 },
 ];
 
 const CASE_POOL = [
@@ -122,7 +136,7 @@ export const mockStudents: MockStudent[] = STUDENT_DEFS.map((def, i) => {
   return {
     name: def.name,
     id: def.id,
-    group: i < 6 ? '影像 2401' : '影像 2402',
+    group: i < 13 ? '影像 2401' : '影像 2402',
     gender: def.gender,
     totalScore: avgScore * completed,
     completedCases: completed,

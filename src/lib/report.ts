@@ -117,6 +117,20 @@ const DEMO_STUDENTS = [
   { name: '钱同学', id: '2024010' },
   { name: '许同学', id: '2024011' },
   { name: '何同学', id: '2024012' },
+  { name: '冯同学', id: '2024013' },
+  { name: '褚同学', id: '2024014' },
+  { name: '卫同学', id: '2024015' },
+  { name: '蒋同学', id: '2024016' },
+  { name: '沈同学', id: '2024017' },
+  { name: '韩同学', id: '2024018' },
+  { name: '杨同学', id: '2024019' },
+  { name: '朱同学', id: '2024020' },
+  { name: '秦同学', id: '2024021' },
+  { name: '尤同学', id: '2024022' },
+  { name: '曹同学', id: '2024023' },
+  { name: '严同学', id: '2024024' },
+  { name: '华同学', id: '2024025' },
+  { name: '金同学', id: '2024026' },
 ];
 
 const COMPETENCIES = ['临床依据', '技术路线', '参数设定', '质量控制', '应急预案'] as const;
@@ -145,9 +159,9 @@ function generateScore(seed: string, index: number, base: number, spread: number
 
 export function generateClassReport(item: TrainingCase, attempts: AttemptRecord[]): ClassReport {
   const seed = `class-${item.id}`;
-  const total = 12;
-  const participated = 11;
-  const completed = 10;
+  const total = DEMO_STUDENTS.length;
+  const participated = total - 2;
+  const completed = total - 4;
 
   const scores = DEMO_STUDENTS.slice(0, completed).map((s, i) => ({
     name: s.name,
@@ -362,7 +376,8 @@ export function generateStudentReport(
   const attempt = attempts.find((a) => a.caseId === item.id);
   const baseScore = attempt?.evaluation.totalScore ?? generateScore(seed, 0, 76, 24);
   const classAvg = 76;
-  const rank = Math.min(12, Math.max(1, Math.round(12 - (baseScore - 50) / 5)));
+  const classSize = DEMO_STUDENTS.length;
+  const rank = Math.min(classSize, Math.max(1, Math.round(classSize - ((baseScore - 50) / 50) * classSize)));
   const student = DEMO_STUDENTS.find((s) => s.name === studentName) ?? DEMO_STUDENTS[0];
   const passed = attempt?.evaluation.passed ?? baseScore >= 70;
   const safetyPassed = attempt?.evaluation.safetyPassed ?? true;
@@ -408,8 +423,8 @@ export function generateStudentReport(
     performance: {
       score: baseScore,
       classRank: rank,
-      totalStudents: 12,
-      percentile: Math.round((12 - rank) / 12 * 100),
+      totalStudents: classSize,
+      percentile: Math.round(((classSize - rank) / classSize) * 100),
       attempts: attempt ? Math.max(1, Math.round(seededRandom(seed, 50) * 2) + 1) : 1,
       completionTime: `${Math.round(15 + seededRandom(seed, 51) * 15)} 分钟`,
       classAverage: classAvg,

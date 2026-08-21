@@ -52,6 +52,7 @@
 - **教师端报告路由**: `/teacher/report`（报告中心）、`/teacher/report/:caseId`（班级/个人报告）
 - **学生端个人报告**: `/student/review`（复盘与成长）内"我的个人报告"折叠区，复用 `ReportPages.tsx` 导出的 `StudentReportView`（与教师端同一可视化组件，两端样式与结构保持一致）；基于最近一次实训案例生成，无实训记录时按默认案例走 seed 兜底数据
 - **AI 助手**: `src/components/AIAssistant.tsx` 聊天面板 → `server/index.ts` `/api/chat` SSE 流式端点 → coze-coding-dev-sdk 调用豆包模型
+- **演示学生数据**: 共 26 人，两处数据源——`src/lib/report.ts` 的 `DEMO_STUDENTS`（报告中心，"某同学"命名，人数由 `DEMO_STUDENTS.length` 驱动）和 `src/lib/mockData.ts` 的 `STUDENT_DEFS`（教学驾驶舱/课程成员/学习分析，全名命名，下游 submissions/caseStats/overview 全部动态派生）；调整人数时两处都要改
 
 ## 运行与预览
 
