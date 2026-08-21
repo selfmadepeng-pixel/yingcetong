@@ -311,9 +311,9 @@ function ClassReportView({ report }: { report: ClassReport }) {
   );
 }
 
-/* ---------- 个人报告视图 ---------- */
+/* ---------- 个人报告视图（教师端与学生端共用） ---------- */
 
-function StudentReportView({ report }: { report: StudentReport }) {
+export function StudentReportView({ report }: { report: StudentReport }) {
   const p = report.performance;
 
   const radarData = report.competencyDiagnosis.map((c) => ({ subject: c.name, 得分: c.score }));

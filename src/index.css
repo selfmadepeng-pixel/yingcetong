@@ -23,6 +23,11 @@
   --focus: #0b69c7;
   --sidebar: 168px;
   --topbar: 64px;
+  /* 历史样式别名，保持与上方主变量一致 */
+  --line: #d7dedc;
+  --teal: #087f89;
+  --text: #17242b;
+  --bg-card: #ffffff;
 }
 
 * { box-sizing: border-box; }
@@ -1113,7 +1118,7 @@ legend { margin-bottom: 12px; font-size: 14px; font-weight: 650; }
 .my-report-toggle p { margin: 0; font-size: 13px; color: var(--text-muted); }
 .chevron-icon { display: flex; color: var(--text-muted); transition: transform .2s; }
 .chevron-icon.open { transform: rotate(90deg); }
-.my-report-body { margin-top: 12px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.my-report-body { margin-top: 12px; }
 
 /* ===== 报告组件通用 ===== */
 .report-comp-list { display: flex; flex-direction: column; gap: 10px; }

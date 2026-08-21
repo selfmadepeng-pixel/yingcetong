@@ -50,6 +50,7 @@
 - **角色路由**: 学生端 `/student/*`，教师端 `/teacher/*`，路由守卫在 `App.tsx`
 - **报告系统**: `src/lib/report.ts` 报告数据生成 → `src/pages/ReportPages.tsx` 报告页面（班级画像 + 个人报告）
 - **教师端报告路由**: `/teacher/report`（报告中心）、`/teacher/report/:caseId`（班级/个人报告）
+- **学生端个人报告**: `/student/review`（复盘与成长）内"我的个人报告"折叠区，复用 `ReportPages.tsx` 导出的 `StudentReportView`（与教师端同一可视化组件，两端样式与结构保持一致）；基于最近一次实训案例生成，无实训记录时按默认案例走 seed 兜底数据
 - **AI 助手**: `src/components/AIAssistant.tsx` 聊天面板 → `server/index.ts` `/api/chat` SSE 流式端点 → coze-coding-dev-sdk 调用豆包模型
 
 ## 运行与预览
@@ -80,3 +81,4 @@
 - 学生端结果页使用 competencyData 从 processEvidence 计算各维度得分，不再均匀分配
 - Express 5 不支持 `app.get('*')` 通配符路由，使用 `app.use()` 作为 SPA 回退
 - AI 助手使用 SSE 流式响应，前端通过 Vite proxy `/api` → `localhost:3001` 转发到 Express
+- CSS 变量以 `:root` 主变量为准（`--border`/`--primary`/`--text-primary` 等）；`--line`/`--teal`/`--text`/`--bg-card` 是历史别名，已在 `:root` 补定义，新代码统一用主变量
