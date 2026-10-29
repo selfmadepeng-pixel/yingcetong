@@ -14,6 +14,13 @@ export function LoginPage() {
   const app = useApp();
   const navigate = useNavigate();
 
+  function quickLogin(value: Role) {
+    setRole(value);
+    setError('');
+    app.login(value, value);
+    navigate(value === 'teacher' ? '/teacher' : '/student');
+  }
+
   function submit(event: FormEvent) {
     event.preventDefault();
     const expectedAccount = role === 'student' ? 'student' : 'teacher';
@@ -64,7 +71,16 @@ export function LoginPage() {
           <div className="form-row"><label className="check"><input type="checkbox" />记住账号</label><Link to="/forgot">找回密码</Link></div>
           {error && <p className="inline-error" role="alert">{error}</p>}
           <button className="button primary wide" type="submit" disabled={busy}>{busy && <LoaderCircle className="spin" />}登录并进入</button>
-          <p className="demo-note">学生：student / 123 · 教师：teacher / 123</p>
+          <div className="demo-login" aria-label="演示账号快速登录">
+            <button type="button" className="demo-login-btn" onClick={() => quickLogin('student')}>
+              <span className="demo-login-role">学生演示</span>
+              <span className="demo-login-account">student / 123</span>
+            </button>
+            <button type="button" className="demo-login-btn" onClick={() => quickLogin('teacher')}>
+              <span className="demo-login-role">教师演示</span>
+              <span className="demo-login-account">teacher / 123</span>
+            </button>
+          </div>
         </form>
       </section>
     </main>
