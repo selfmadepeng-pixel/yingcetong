@@ -86,11 +86,22 @@ legend { margin-bottom: 12px; font-size: 14px; font-weight: 650; }
 .inline-info span, .inline-warning span { flex: 1; }
 .back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; color: var(--text-secondary); font-size: 14px; }
 .demo-note { margin: 0; color: var(--text-muted); font-size: 12px; text-align: center; }
-.demo-login { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.demo-login-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; font-family: inherit; transition: border-color 0.15s ease, background 0.15s ease; }
-.demo-login-btn:hover { border-color: var(--primary); background: rgba(8, 127, 137, 0.08); }
-.demo-login-role { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-.demo-login-account { font-size: 12px; color: var(--text-muted); }
+.demo-login { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.demo-login-btn { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; padding: 20px 18px 20px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); cursor: pointer; font-family: inherit; text-align: left; transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease; }
+.demo-login-btn:hover { border-color: var(--primary); background: rgba(8, 127, 137, 0.06); transform: translateY(-1px); }
+.demo-login-badge { position: absolute; top: 0; left: 0; padding: 3px 10px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.4; border-bottom-right-radius: 10px; }
+.demo-login-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(8, 127, 137, 0.1); color: var(--primary); flex: none; margin-left: 38px; }
+.demo-login-icon svg { width: 24px; height: 24px; }
+.demo-login-text { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.demo-login-role { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.demo-login-desc { font-size: 12px; color: var(--text-muted); }
+.demo-login-arrow { width: 18px; height: 18px; color: var(--text-muted); flex: none; }
+.switch-login-mode { display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-top: 18px; border: none; background: none; color: var(--primary); font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; padding: 6px; }
+.switch-login-mode:hover { text-decoration: underline; }
+.switch-login-mode svg { width: 14px; height: 14px; }
+.back-to-demo { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; margin-bottom: 14px; border: none; background: none; color: var(--text-muted); font-size: 13px; cursor: pointer; font-family: inherit; padding: 0; }
+.back-to-demo:hover { color: var(--primary); }
+.back-to-demo svg { width: 15px; height: 15px; }
 .demo-badge { display: inline-flex; padding: 4px 8px; color: var(--warning); background: #fff5d8; border-radius: 4px; font-size: 12px; font-weight: 650; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag-row > span { padding: 5px 8px; color: var(--text-secondary); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 4px; font-size: 12px; }
