@@ -1,3 +1,5 @@
+'use client';
+
 import { Bot, ChevronDown, ChevronUp, Loader2, Send, Trash2, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -85,6 +87,11 @@ export function AIAssistant({ caseContext }: AIAssistantProps) {
 
           try {
             const parsed = JSON.parse(data);
+            if (parsed.error) {
+              assistantMessage.content = assistantMessage.content || parsed.error;
+              setMessages([...newMessages, { ...assistantMessage }]);
+              continue;
+            }
             if (parsed.content) {
               assistantMessage.content += parsed.content;
               setMessages([...newMessages, { ...assistantMessage }]);

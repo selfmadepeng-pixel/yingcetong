@@ -6,36 +6,30 @@
   "scripts": {
     "import:cases": "node scripts/import-cases.mjs",
     "predev": "node scripts/import-cases.mjs",
-    "dev": "vite --host 0.0.0.0",
+    "dev": "next dev --hostname 0.0.0.0 --port ${PORT:-5000}",
     "prebuild": "node scripts/import-cases.mjs",
-    "build": "tsc -b && vite build",
-    "start": "vite preview --host 0.0.0.0 --port ${PORT:-4173}",
-    "typecheck": "tsc -b --pretty false",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port ${PORT:-5000}",
+    "typecheck": "tsc --noEmit --pretty false",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
     "coze-coding-dev-sdk": "^0.7.24",
-    "express": "^5.2.1",
     "lucide-react": "0.468.0",
+    "next": "^16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-router-dom": "7.18.2",
-    "recharts": "3.1.2",
-    "serve": "^14.2.6"
+    "recharts": "3.1.2"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^14.6.4",
-    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "6.0.5",
     "jsdom": "^30.0.1",
-    "tsx": "^4.23.12",
     "typescript": "7.0.2",
-    "vite": "8.2.1",
     "vitest": "4.1.10"
   }
 }

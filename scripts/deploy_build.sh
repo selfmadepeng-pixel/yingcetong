@@ -11,5 +11,5 @@ pnpm install --prefer-frozen-lockfile --prefer-offline --loglevel debug --report
 echo "Importing cases..."
 pnpm import:cases
 
-echo "Building frontend with Vite..."
-pnpm vite build
+echo "Building with Next.js..."
+pnpm exec next build

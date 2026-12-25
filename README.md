@@ -1,6 +1,37 @@
 # 影策通
 
-依据《影策通-完整产品 PRD》实现的本地 Web V1，覆盖全局页、学生端 S01-S09、教师端 T01-T09，以及 63 个医学影像实训案例。
+医学影像技术专业 AI 实习实训平台。覆盖全局页、学生端实训闯关（S01-S09）、教师端教学管理（T01-T09），内置 63 个医学影像实训案例，并带 AI 教学助手。
+
+## 技术栈
+
+| 层 | 选型 |
+| --- | --- |
+| 框架 | Next.js 16（App Router / React 19 / Turbopack） |
+| 语言 | TypeScript |
+| 样式 | 原生 CSS（`src/app/globals.css`） |
+| 图表 | recharts |
+| 大模型 | coze-coding-dev-sdk（豆包 `doubao-seed-2-0-lite-260215`，SSE 流式） |
+| 测试 | vitest + @testing-library/react |
+| 包管理 | pnpm |
+
+## 目录结构
+
+```
+src/
+├── app/                     # Next.js 路由（页面 + /api/chat 路由处理器）
+│   ├── layout.tsx           # 根布局，挂载 AppProvider
+│   ├── globals.css          # 全局样式
+│   ├── api/chat/route.ts    # AI 助手 SSE 流式接口
+│   ├── student/             # 学生端（layout 内含角色守卫 + AppShell）
+│   └── teacher/             # 教师端（同上）
+├── views/                   # 页面实现（Login / StudentPages / TeacherPages / ReportPages / GlobalPages）
+├── components/              # AppShell、AIAssistant、场景交互组件
+├── lib/
+│   ├── client/              # 浏览器侧：store（localStorage 持久化）、navigation（路由适配层）
+│   ├── domain/              # 纯业务逻辑：logic、report、mockData、scenario 场景引擎
+│   └── server/              # 服务端：llm（提示词构造、入参校验、限流）
+└── data/cases.generated.json # 由 content/cases.md 生成
+```
 
 ## 本地运行
 
@@ -8,46 +39,31 @@
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev          # http://localhost:5000
 ```
 
-开发服务默认运行在 `http://127.0.0.1:4173`，并监听 `0.0.0.0` 以兼容云端容器。本地演示凭据如下：
+演示凭据：
 
-- 学生端：账号 `student`，密码 `123`
-- 教师端：账号 `teacher`，密码 `123`
+- 学生端：`student` / `123`
+- 教师端：`teacher` / `123`
 
-## 质量检查
+## 常用命令
 
 ```bash
-pnpm import:cases
-pnpm test
-pnpm typecheck
-pnpm build
+pnpm import:cases   # 从 content/cases.md 生成案例 JSON（校验必须为 63 个）
+pnpm typecheck      # tsc --noEmit
+pnpm test           # vitest
+pnpm build          # next build
+pnpm start          # next start
 ```
 
-`pnpm import:cases` 从 `content/cases.md` 重新生成 `src/data/cases.generated.json`，并校验案例总数必须为 63。
+## AI 教学助手
 
-## 已实现范围
+前端 `src/components/AIAssistant.tsx` → `POST /api/chat`（`src/app/api/chat/route.ts`）→ `src/lib/server/llm.ts`。
+接口以 SSE 返回增量文本；服务端只接受 `user` / `assistant` 角色，限制单条消息长度、会话条数与请求频率，并把当前案例上下文注入系统提示词。
 
-- 学生端：直接进入实训闯关、身体部位探索、章节解锁、任务简报、配置驱动的病例场景、提交评价，以及合并后的复盘与成长页面。
-- 场景引擎：63 个案例均生成 3-6 个场景并覆盖十类交互；五项能力保留为证据映射和评分维度，不再作为固定页面导航。
-- 教师端：驾驶舱、课程班级、航线编排、案例库、案例配置与审核、提交复核、课堂讲评、教学分析、知识库与智能体设置。
-- 全局能力：固定演示凭据、角色路由守卫、通知、设置、本地草稿与尝试记录、响应式布局和键盘可访问控件。
+## 数据与演示边界
 
-## 演示边界
-
-这是教学产品的本地可运行工程。账号认证、数据库、对象存储、真实 AI/RAG、文件安全扫描、跨设备同步和服务端审计尚未接入；当前通过可替换的本地状态与确定性服务模拟。界面不提供患者级诊疗结论，也不伪造 DICOM 查看器。
-
-详细实现约束见 `docs/spec.md`，任务验收记录见 `tasks/todo.md`。
-
-## Coze 网页应用部署
-
-上传源码 ZIP 后使用以下配置：
-
-- 安装命令：`pnpm install --frozen-lockfile`（平台自动识别时可留空）
-- 构建命令：`pnpm build`
-- 构建产物目录：`dist`
-- 运行命令（仅当平台要求常驻 Web 服务时）：`pnpm start`
-- 服务端口：`4173`
-
-工程不依赖环境变量、后端服务或外部数据库。演示数据和登录状态保存在浏览器本地。
+- 目前没有数据库：登录态、草稿与提交记录保存在浏览器 localStorage（key `yingcetong-v1`）。
+- 教师端展示的学员与提交数据来自 `src/lib/domain/mockData.ts`，与学生端本地产生的真实提交尚未打通。
+- 账号为固定演示凭据，未接入真实认证；不含患者级诊疗结论，也不伪造 DICOM 查看器。

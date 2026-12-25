@@ -1,7 +1,9 @@
+'use client';
+
 import { AlertTriangle, ArrowDown, ArrowUp, Check, ImageOff, MessageCircleQuestion, SlidersHorizontal } from 'lucide-react';
 import type { ReactElement } from 'react';
-import type { Competency, InteractionType, ProcessEvidence, ScenarioDraft, SceneConfig, SceneResponse, ScenarioValue } from '../../scenario/types';
-import { caseImages } from '../../scenario/caseAssets';
+import type { Competency, InteractionType, ProcessEvidence, ScenarioDraft, SceneConfig, SceneResponse, ScenarioValue } from '@/lib/domain/scenario/types';
+import { caseImages } from '@/lib/domain/scenario/caseAssets';
 
 interface InteractionProps {
   scene: SceneConfig;

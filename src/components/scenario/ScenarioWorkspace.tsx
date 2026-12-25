@@ -1,14 +1,16 @@
+'use client';
+
 import { AlertCircle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, ChevronRight, CircleDot, CloudOff, Expand, FileText, Pause, RotateCcw, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { getScenarioConfig, interactionLabels } from '../../scenario/config';
-import { createScenarioDraft, migrateLegacyDraft } from '../../scenario/engine';
-import type { ScenarioDraft, ScenarioValue, SceneConfig, SceneResponse } from '../../scenario/types';
-import type { TrainingCase } from '../../types';
-import { isScenarioDraft, useApp } from '../../lib/store';
-import { ScenarioInteractions } from './ScenarioInteractions';
-import { AIAssistant } from '../AIAssistant';
-import { caseImages } from '../../scenario/caseAssets';
+import { Link, useNavigate } from '@/lib/client/navigation';
+import { getScenarioConfig, interactionLabels } from '@/lib/domain/scenario/config';
+import { createScenarioDraft, migrateLegacyDraft } from '@/lib/domain/scenario/engine';
+import type { ScenarioDraft, ScenarioValue, SceneConfig, SceneResponse } from '@/lib/domain/scenario/types';
+import type { TrainingCase } from '@/lib/domain/types';
+import { isScenarioDraft, useApp } from '@/lib/client/store';
+import { ScenarioInteractions } from '@/components/scenario/ScenarioInteractions';
+import { AIAssistant } from '@/components/AIAssistant';
+import { caseImages } from '@/lib/domain/scenario/caseAssets';
 
 function initialResponse(scene: SceneConfig, draft: ScenarioDraft): SceneResponse {
   const saved = draft.sceneStates[scene.id]?.response;
